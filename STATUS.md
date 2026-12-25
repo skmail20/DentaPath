@@ -8,6 +8,7 @@
 - Code for Spec 001: the parts are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and how to run it is in [README.md](README.md)
 - All 33 tests pass: [T01 to T33](tests/tests-001.md)
 - Shaymaa tried the website and approved the Arabic text on both pages.
+- One skill, the daily bookings report: [SKILL.md](.claude/skills/daily-bookings-report/SKILL.md)
 - Stranger test BEFORE: [EVIDENCE.md](EVIDENCE.md)
 
 ## In progress
@@ -16,8 +17,7 @@
 
 ## Next
 
-1. Write one skill.
-2. Finish [CLAUDE.md](CLAUDE.md).
+1. Finish [CLAUDE.md](CLAUDE.md).
 
 ## Blocked / waiting
 
