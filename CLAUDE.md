@@ -13,7 +13,7 @@ Current status, imported here:
 3. Follow the accepted ADRs. If a request goes against one, name the ADR and ask me before you do anything. An ADR changes only with a new ADR.
 4. If a fact is not in the files, say "NOT FOUND". Do not guess.
 5. Each fact lives in one file. Link to it, do not copy it.
-6. When behaviour changes, update the spec first, then the tests, then the code. Run all the tests and show the real result.
+6. When behaviour changes, update the spec first, then the tests, then the code. Run all the tests and show the real result. If the code and the spec disagree, the spec wins: tell me about the difference.
 7. Use only invented patients. Never put passwords, keys or real personal data in any file.
 8. At the end of each task, update STATUS.md. Commit or push only when I ask.
 
