@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DentaPath: Clinic bookings</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f2f6f7; color: #17303a; font: 17px/1.5 "Segoe UI", Tahoma, Arial, sans-serif; }
+    main { max-width: 34rem; margin: 0 auto; padding: 1rem; }
+    section, .message { background: #fff; border: 1px solid #cfdde1; border-radius: 10px; padding: 1rem; margin: 1rem 0; }
+    [hidden] { display: none !important; }
+    /* Arabic on the right, English on the left */
+    .two { display: flex; flex-direction: row-reverse; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+    .two > :last-child { margin-right: auto; }
+    bdi { white-space: nowrap; }
+    h1 { font-size: 1.4rem; margin: .5rem 0; }
+    label { font-weight: 600; width: 100%; padding: 0; }
+    input[type=date] { width: 100%; min-height: 48px; margin: .3rem 0 1rem; padding: .5rem .7rem; font: inherit; border: 1px solid #6f8a93; border-radius: 8px; background: #fff; color: inherit; }
+    :focus-visible { outline: 3px solid #e08a00; outline-offset: 2px; }
+    .message { border-left: 6px solid #0b6275; border-right: 6px solid #0b6275; }
+    .message p { margin: 0; }
+    .message p + p { margin-top: .4rem; }
+    footer { font-size: .9rem; }
+    a { color: #0b6275; }
+    h2 { font-size: 1.1rem; margin: 0; }
+    h2 + p { margin: 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: .8rem; }
+    th, td { padding: .5rem .3rem; text-align: left; vertical-align: top; border-top: 1px solid #cfdde1; }
+    th { font-size: .85rem; border-top: 0; }
+    th span, td span { display: block; }
+    .time { white-space: nowrap; }
+    .patient { overflow-wrap: anywhere; min-width: 3.5rem; }
+    .patient bdi { white-space: normal; }
+    @media (max-width: 400px) { table { font-size: .9rem; } }
+    .visit-en::first-letter { text-transform: uppercase; }
+  </style>
+</head>
+<body>
+<main>
+  <h1 class="two"><span lang="ar" dir="rtl">حجوزات العيادة</span><span>Clinic bookings</span></h1>
+
+  <section>
+    <label class="two" for="day"><span lang="ar" dir="rtl">اليوم</span><span>Day</span></label>
+    <input type="date" id="day">
+  </section>
+
+  <div id="message" class="message" role="status" hidden></div>
+
+  <section id="list" hidden>
+    <h2 class="two">
+      <span lang="ar" dir="rtl">حجوزات يوم <bdi dir="ltr" class="date"></bdi></span>
+      <span>Bookings for <bdi class="date"></bdi></span>
+    </h2>
+    <p class="two"><span lang="ar" dir="rtl">عدد الحجوزات: <b class="number"></b></span><span>Number of bookings: <b class="number"></b></span></p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col"><span lang="ar">من</span><span>Start</span></th>
+          <th scope="col"><span lang="ar">إلى</span><span>End</span></th>
+          <th scope="col"><span lang="ar">المريض</span><span>Patient</span></th>
+          <th scope="col"><span lang="ar">نوع الزيارة</span><span>Visit</span></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <footer class="two">
+    <span lang="ar" dir="rtl">نسخة تجريبية، والمرضى غير حقيقيين. <a href="/doctor.html">صفحة الطبيب</a></span>
+    <span>Demo with invented patients. <a href="/doctor.html">Doctor page</a></span>
+  </footer>
+</main>
+<script src="/bookings.js"></script>
+</body>
+</html>

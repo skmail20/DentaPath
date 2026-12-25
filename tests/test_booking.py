@@ -1,13 +1,18 @@
-"""One test for each row in tests/tests-001.md. Run: python tests/test_booking.py"""
+"""One test for each row in tests-001.md and tests-002.md. Run: python tests/test_booking.py"""
+import json
 import sys
 import tempfile
+import threading
 import unittest
 from datetime import datetime
 from pathlib import Path
+from unittest import mock
+from urllib.request import urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 import booking
 import database
+import server
 
 NOW = datetime(2026, 12, 26, 10, 0)  # Saturday
 MONDAY = "2026-12-28"
@@ -226,6 +231,114 @@ class BookingTests(unittest.TestCase):
         b = self.patient("Patient B")
         self.assert_message(booking.set_case(self.db, None, "cavity", None, NOW), "M9")
         self.assertEqual(database.open_cases(self.db, b), [])
+
+
+class ClinicBookingsTests(unittest.TestCase):
+    """Tests 002: the clinic's bookings for one day."""
+
+    TODAY = "2026-12-26"
+    FRIDAY = "2027-01-01"
+
+    # The same clean database and helpers as in the tests above
+    setUp = BookingTests.setUp
+    patient_with_booking = BookingTests.patient_with_booking
+    bookings = BookingTests.bookings
+    assert_message = BookingTests.assert_message
+
+    def consultation(self, name, day, start, end):
+        patient_id = database.add_patient(self.db, name)
+        database.add_booking(self.db, patient_id, None, "consultation",
+                             f"{day} {start}", f"{day} {end}")
+
+    def shown(self, day):
+        """What the page gets for this day. None means no date was chosen."""
+        return booking.get_bookings(self.db, day, NOW)
+
+    def assert_rows(self, result, *rows):
+        self.assertEqual([(b["start"], b["end"], b["patient"], b["visit_type_ar"], b["visit_type"])
+                          for b in result["bookings"]], list(rows))
+
+    def assert_date_refused(self, day):
+        self.consultation("Patient E", self.TODAY, "09:00", "09:30")
+        result = self.shown(day)
+        self.assert_message(result["message"], "M12")
+        self.assert_rows(result)
+
+    def page(self, name):
+        return (server.STATIC / name).read_text(encoding="utf-8")
+
+    def test_T34_opens_on_today_in_time_order(self):
+        self.patient_with_booking("Patient F", "cavity", self.TODAY, "11:00", "11:45")
+        self.consultation("Patient E", self.TODAY, "09:00", "09:30")
+        result = self.shown(None)
+        self.assertEqual(result["date"], self.TODAY)
+        self.assert_rows(result,
+                         ("09:00", "09:30", "Patient E", "استشارة", "consultation"),
+                         ("11:00", "11:45", "Patient F", "علاج تسوس", "cavity"))
+        self.assertIsNone(result["message"])
+
+    def test_T35_past_day(self):
+        self.patient_with_booking("Patient G", "dental implant", "2026-12-24", "14:00", "15:00")
+        self.consultation("Patient E", self.TODAY, "09:00", "09:30")
+        self.assert_rows(self.shown("2026-12-24"),
+                         ("14:00", "15:00", "Patient G", "زراعة سن", "dental implant"))
+
+    def test_T36_no_bookings(self):
+        self.consultation("Patient E", self.TODAY, "09:00", "09:30")
+        result = self.shown(MONDAY)
+        self.assert_message(result["message"], "M10")
+        self.assert_rows(result)
+
+    def test_T37_closed_day(self):
+        result = self.shown(self.FRIDAY)
+        self.assert_message(result["message"], "M11")
+        self.assert_rows(result)
+
+    def test_T38_closed_day_with_booking(self):
+        self.consultation("Patient E", self.FRIDAY, "09:00", "09:30")
+        result = self.shown(self.FRIDAY)
+        self.assert_message(result["message"], "M11")
+        self.assert_rows(result, ("09:00", "09:30", "Patient E", "استشارة", "consultation"))
+
+    def test_T39_nasty_empty_date(self):
+        self.assert_date_refused("")
+
+    def test_T40_nasty_date_does_not_exist(self):
+        self.assert_date_refused("2026-02-30")
+
+    def test_T41_nasty_date_abc(self):
+        self.assert_date_refused("abc")
+
+    def test_T42_nasty_date_500_characters(self):
+        self.assert_date_refused("9" * 500)
+
+    def test_T43_nasty_empty_date_to_real_server(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        path = Path(folder.name) / "server.db"
+        with mock.patch.object(server.Handler, "log_message"), server.Site(path, 0) as site:
+            threading.Thread(target=site.serve_forever, daemon=True).start()
+            try:
+                url = f"http://{server.HOST}:{site.server_port}/api/bookings?date="
+                with urlopen(url, timeout=10) as response:
+                    result = json.load(response)
+            finally:
+                site.shutdown()
+        self.assert_message(result["message"], "M12")
+        self.assert_rows(result)
+
+    def test_T44_only_shows(self):
+        self.consultation("Patient E", self.TODAY, "09:00", "09:30")
+        before = self.bookings()
+        self.assertEqual(len(self.shown(None)["bookings"]), 1)
+        self.assertEqual(self.bookings(), before)
+        page = (self.page("bookings.html") + self.page("bookings.js")).lower()
+        for word in ("<form", "<button", "method:", "post"):
+            self.assertNotIn(word, page)
+
+    def test_T45_link_only_on_doctor_page(self):
+        self.assertIn('href="/bookings.html"', self.page("doctor.html"))
+        self.assertNotIn("bookings.html", self.page("index.html") + self.page("app.js"))
 
 
 if __name__ == "__main__":

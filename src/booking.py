@@ -1,4 +1,4 @@
-"""All the rules from specs/001-book-by-case.md. "now" is always passed in."""
+"""All the rules from the specs in specs/. "now" is always passed in."""
 import re
 from datetime import date, datetime, time, timedelta
 
@@ -42,6 +42,12 @@ MESSAGES = {
            "The patient's case is saved."),
     "M9": ("الرجاء اختيار حالة وتاريخ صحيح.",
            "Please choose a case and a valid date."),
+    "M10": ("لا توجد حجوزات في هذا اليوم.",
+            "There are no bookings on this day."),
+    "M11": ("العيادة مغلقة في هذا اليوم.",
+            "The clinic is closed on this day."),
+    "M12": ("الرجاء اختيار تاريخ صحيح.",
+            "Please choose a valid date."),
 }
 
 
@@ -130,6 +136,28 @@ def set_case(db, patient_id, visit_type, earliest_return_date, now):
         else:
             database.add_case(db, patient_id, visit_type, earliest)
         return _message("M8")
+
+
+def get_bookings(db, day_text, now):
+    """The clinic's bookings on one day (R22 to R27). It only reads."""
+    # No date (None) means the page was just opened: today (R22). An empty date is wrong (R27).
+    day = now.date() if day_text is None else _read_date(day_text)
+    if day is None:
+        return {"date": None, "bookings": [], "message": _message("M12")}
+    names = {patient["id"]: patient["name"] for patient in database.list_patients(db)}
+    bookings = [{
+        "start": row["starts_at"].split(" ")[1],
+        "end": row["ends_at"].split(" ")[1],
+        "patient": names[row["patient_id"]],
+        "visit_type": row["visit_type"],
+        "visit_type_ar": VISITS[row["visit_type"]][0],
+    } for row in database.bookings_between(db, f"{day} 00:00", f"{day} 24:00")]
+    message = None
+    if day.weekday() == FRIDAY:  # R26: closed, even if there are bookings
+        message = _message("M11")
+    elif not bookings:  # R25
+        message = _message("M10")
+    return {"date": day.isoformat(), "bookings": bookings, "message": message}
 
 
 # Rules

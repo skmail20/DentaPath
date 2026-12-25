@@ -9,8 +9,8 @@
 ## The users
 
 - **Patient:** books on the website. Later, the patient will also get reminders before the appointment and for follow-up visits. Reminders are planned, but not built yet: see [Status](../STATUS.md#next).
-- **Clinic secretary:** follows up on bookings and reminds patients, for example by calling them on the day of the appointment.
-- **Doctor:** will see the booked appointments. This view is planned, but not built yet. The doctor page now only sets a case: see [Status](../STATUS.md#next). When a patient needs to come back, the doctor sets the patient's case and the earliest return date, if needed. The patient then chooses the day and an available time.
+- **Clinic secretary:** sees the clinic's bookings for a day ([Spec 002](../specs/002-clinic-bookings.md)), follows up on them, and reminds patients, for example by calling them on the day of the appointment.
+- **Doctor:** sees the clinic's bookings for a day ([Spec 002](../specs/002-clinic-bookings.md)). When a patient needs to come back, the doctor sets the patient's case and the earliest return date, if needed. The patient then chooses the day and an available time.
 - **Admin:** will manage the website. This part is planned, but not built yet: there is no admin page. See [Status](../STATUS.md#next).
 
 ## North Star

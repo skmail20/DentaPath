@@ -34,7 +34,8 @@ The commands are in README.md:
 | Why the first visit is a consultation | [ADR-002](docs/decisions/ADR-002-first-visit-consultation.md) |
 | Why we use SQLite | [ADR-003](docs/decisions/ADR-003-sqlite-database.md) |
 | The booking rules, exact messages and acceptance criteria | [Spec 001](specs/001-book-by-case.md) |
-| The test cases and their results | [tests-001.md](tests/tests-001.md) |
+| The clinic's bookings page: rules, exact messages and acceptance criteria | [Spec 002](specs/002-clinic-bookings.md) |
+| The test cases and their results | [tests-001.md](tests/tests-001.md), [tests-002.md](tests/tests-002.md) |
 | The test code | [test_booking.py](tests/test_booking.py) |
 | The parts, the data and how to add a feature | [ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | What is done, what is next and what is blocked | [STATUS.md](STATUS.md) |

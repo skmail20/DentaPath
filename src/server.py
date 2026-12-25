@@ -21,6 +21,8 @@ FILES = {
     "/app.js": ("app.js", "text/javascript"),
     "/doctor.html": ("doctor.html", "text/html"),
     "/doctor.js": ("doctor.js", "text/javascript"),
+    "/bookings.html": ("bookings.html", "text/html"),
+    "/bookings.js": ("bookings.js", "text/javascript"),
 }
 
 # Each request calls one function in booking.py
@@ -30,6 +32,7 @@ GET = {
     "/api/offer": lambda db, data, now: booking.get_offer(db, _patient_id(data), now),
     "/api/times": lambda db, data, now: booking.get_times(
         db, _patient_id(data), data.get("date"), now),
+    "/api/bookings": lambda db, data, now: booking.get_bookings(db, data.get("date"), now),
 }
 POST = {
     "/api/bookings": lambda db, data, now: booking.book_visit(
@@ -62,7 +65,9 @@ class Handler(BaseHTTPRequestHandler):
             name, kind = FILES[path]
             self._send(200, kind, (STATIC / name).read_bytes())
         elif path in GET:
-            data = {key: values[0] for key, values in parse_qs(query).items()}
+            # Keep empty values: an empty date is wrong, but no date means today (R22, R27)
+            fields = parse_qs(query, keep_blank_values=True)
+            data = {key: values[0] for key, values in fields.items()}
             self._answer(GET[path], data)
         else:
             self._send_json(404, {"error": "Not found"})
@@ -117,6 +122,7 @@ def run(db_path=database.DB_PATH, port=PORT):
     with Site(db_path, port) as site:
         print(f"Patient page: http://{HOST}:{port}/")
         print(f"Doctor page:  http://{HOST}:{port}/doctor.html")
+        print(f"Bookings page: http://{HOST}:{port}/bookings.html")
         print("Press Ctrl+C to stop.", flush=True)
         try:
             site.serve_forever()
