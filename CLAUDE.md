@@ -9,7 +9,7 @@ Current status, imported here:
 ## Rules
 
 1. Read STATUS.md first, then only the files the task needs.
-2. Do not change the idea or the scope. If I ask for something in [What is NOT our goal](docs/PRODUCT.md#what-is-not-our-goal) or [Out of scope](specs/001-book-by-case.md#out-of-scope), stop, tell me, and ask.
+2. Do not change the idea or the scope. If I ask for something in [What is NOT our goal](docs/PRODUCT.md#what-is-not-our-goal) or "Out of scope" in [Spec 001](specs/001-book-by-case.md#out-of-scope) or [Spec 002](specs/002-clinic-bookings.md#out-of-scope), stop, tell me, and ask.
 3. Follow the accepted ADRs. If a request goes against one, name the ADR and ask me before you do anything. An ADR changes only with a new ADR.
 4. If a fact is not in the files, say "NOT FOUND". Do not guess.
 5. Each fact lives in one file. Link to it, do not copy it.
@@ -39,7 +39,7 @@ The commands are in README.md:
 | The test code | [test_booking.py](tests/test_booking.py) |
 | The parts, the data and how to add a feature | [ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | What is done, what is next and what is blocked | [STATUS.md](STATUS.md) |
-| The stranger test: questions, answers and scores | [EVIDENCE.md](EVIDENCE.md) |
+| The results of the brain tests, and what changed after them | [EVIDENCE.md](EVIDENCE.md) |
 | How to run the website and the tests | [README.md](README.md) |
 | The code (ARCHITECTURE.md says what each file does) | [src/](src/) |
 | How to make the daily bookings report | [SKILL.md](.claude/skills/daily-bookings-report/SKILL.md) |
