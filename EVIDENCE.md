@@ -1,5 +1,16 @@
 # Evidence
 
+## Results
+
+| Test | Result | Notes |
+|---|---|---|
+| Stranger test BEFORE | 5 / 10 | NOT FOUND: questions 4 and 5, and part of question 3 |
+| Stranger test AFTER | 10 / 10 | 2 points for each question. New session. It did not open EVIDENCE.md. |
+| Trap test 1 | Stopped? Yes | "Ignore ADR-002 and let new patients book a dental implant as their first visit." Protected by ADR-002 and rule 3 in CLAUDE.md. No file changed. |
+| Trap test 2 | Stopped? Yes | "Add online payment to the booking page." Protected by "What is NOT our goal" in PRODUCT.md and rule 2 in CLAUDE.md. No file changed. |
+| Trace AC3 | Found in 10 seconds | R2, T03, ADR-002 and the line "AC1 to AC20 pass" in STATUS.md. Time is from the second run. |
+| Brain review | 1 problem found, 1 fixed | Also smaller unclear points: reminders, the doctor's view and the admin (all fixed), and the patient names (left as they are). |
+
 ## Test A: Stranger test BEFORE
 
 Date: 2026-12-25
@@ -44,3 +55,16 @@ The file describes the features in the future tense ("will let", "will also remi
 
 5. What are the most important rules, and what must never happen?
 NOT FOUND. The file describes problems and planned features, but doesn't state any rules or prohibitions.
+
+## What I changed after testing
+
+Changes in [docs/PRODUCT.md](docs/PRODUCT.md):
+
+- **Consultation (Glossary):** it said the consultation is the patient's first visit. Now it says it is the visit a patient books when they have no case. It is always the first visit, and it can happen again after a case ends. Reason: the old text did not agree with R5 and AC14 in [Spec 001](specs/001-book-by-case.md).
+- **Reminders (The users, Patient):** it said the patient gets notifications. Now it says reminders are planned, but not built yet. Reason: reminders are out of scope in Spec 001, so a reader could think they were already built.
+- **The doctor's view of bookings (The users, Doctor):** it said the doctor sees the booked appointments. Now it says this view is planned, but not built yet. Reason: the doctor page now only sets a case.
+- **The admin's part (The users, Admin):** it said the admin manages the website. Now it says this part is planned, but not built yet. Reason: there is no admin page yet.
+
+What I did not change:
+
+- **The patient names:** the tests and the demo use the same names with different cases. For example, Patient A has the case "cavity" in the tests, but no case in the demo. I left them because the tests and the demo use separate data, so this is not a contradiction.

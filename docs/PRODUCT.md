@@ -8,10 +8,10 @@
 
 ## The users
 
-- **Patient:** books on the website. Gets notifications before the appointment and for follow-up visits.
+- **Patient:** books on the website. Later, the patient will also get reminders before the appointment and for follow-up visits. Reminders are planned, but not built yet: see [Status](../STATUS.md#next).
 - **Clinic secretary:** follows up on bookings and reminds patients, for example by calling them on the day of the appointment.
-- **Doctor:** sees the booked appointments. When a patient needs to come back, the doctor sets the patient's case and the earliest return date, if needed. The patient then chooses the day and an available time.
-- **Admin:** manages the website.
+- **Doctor:** will see the booked appointments. This view is planned, but not built yet. The doctor page now only sets a case: see [Status](../STATUS.md#next). When a patient needs to come back, the doctor sets the patient's case and the earliest return date, if needed. The patient then chooses the day and an available time.
+- **Admin:** will manage the website. This part is planned, but not built yet: there is no admin page. See [Status](../STATUS.md#next).
 
 ## North Star
 
@@ -19,7 +19,7 @@ A patient can book the right visit for their case and get a confirmed time witho
 
 ## Glossary
 
-- **Consultation:** the patient's first visit. It always comes before any other booking.
+- **Consultation:** the visit a patient books when they have no case. It is always the first visit, and it can happen again after a case ends.
 - **Case:** what the patient needs treatment for, for example a tooth extraction, a cavity, a temporary filling or a dental implant. The doctor sets it.
 - **Earliest return date:** the first day the patient can choose. The doctor can set it with the case. It is not an appointment. The patient still chooses the day and the time.
 - **Follow-up visit:** any visit after the consultation, booked based on the patient's case.
