@@ -1,0 +1,9 @@
+# Database files: the demo database and any test database
+dentapath.db
+*.db
+
+# Python cache
+__pycache__/
+
+# Secrets
+.env
