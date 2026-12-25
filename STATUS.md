@@ -3,22 +3,21 @@
 
 ## Done
 
-- Product description: [docs/PRODUCT.md](docs/PRODUCT.md)
-- Three decisions: [ADR-001](docs/decisions/ADR-001-doctor-sets-case.md), [ADR-002](docs/decisions/ADR-002-first-visit-consultation.md), [ADR-003](docs/decisions/ADR-003-sqlite-database.md)
+- Product and decisions: [docs/PRODUCT.md](docs/PRODUCT.md), [ADR-001](docs/decisions/ADR-001-doctor-sets-case.md), [ADR-002](docs/decisions/ADR-002-first-visit-consultation.md), [ADR-003](docs/decisions/ADR-003-sqlite-database.md)
 - Spec for booking by case: [Spec 001](specs/001-book-by-case.md)
-- Tests written, not run yet: [T01 to T30](tests/tests-001.md)
-- Architecture plan: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- Code for Spec 001: the parts are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and how to run it is in [README.md](README.md)
+- All 33 tests pass: [T01 to T33](tests/tests-001.md)
+- Shaymaa tried the website and approved the Arabic text on both pages.
 - Stranger test BEFORE: [EVIDENCE.md](EVIDENCE.md)
 
 ## In progress
 
-- The small website for [Spec 001](specs/001-book-by-case.md). There is no code yet.
+- Nothing right now.
 
 ## Next
 
-1. Write the code and run [T01 to T30](tests/tests-001.md).
-2. Write one skill.
-3. Finish [CLAUDE.md](CLAUDE.md).
+1. Write one skill.
+2. Finish [CLAUDE.md](CLAUDE.md).
 
 ## Blocked / waiting
 

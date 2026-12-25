@@ -51,14 +51,21 @@ def list_patients(db):
     return [dict(row) for row in database.list_patients(db)]
 
 
+def list_cases():
+    """The cases the doctor can choose (R20)."""
+    return [{"visit_type": case, "visit_type_ar": VISITS[case][0]} for case in CASES]
+
+
 def get_offer(db, patient_id, now):
     """Which visit the patient can book, and the first and last day."""
     problem = _cannot_book(db, patient_id, now)
     if problem:
-        return {"visit_type": None, "first_day": None, "last_day": None, "message": problem}
+        return {"visit_type": None, "visit_type_ar": None,
+                "first_day": None, "last_day": None, "message": problem}
     visit_type, _, first_day, last_day = _next_visit(db, patient_id, now)
     return {
         "visit_type": visit_type,
+        "visit_type_ar": VISITS[visit_type][0],
         "first_day": first_day.isoformat(),
         "last_day": last_day.isoformat(),
         "message": _message("M5") if visit_type == "consultation" else None,  # R2
@@ -107,7 +114,7 @@ def book_visit(db, patient_id, day_text, time_text, now):
 
 def set_case(db, patient_id, visit_type, earliest_return_date, now):
     """The doctor sets a case (R20)."""
-    earliest = earliest_return_date or None  # the date is optional
+    earliest = None if earliest_return_date == "" else earliest_return_date  # optional
     if earliest is not None:
         day = _read_date(earliest)
         if day is None or day < now.date():  # today is allowed

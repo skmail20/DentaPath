@@ -178,6 +178,12 @@ class BookingTests(unittest.TestCase):
     def test_T31_booking_in_break_refused(self):
         self.assert_refused(self.patient("Patient D", "dental implant"), MONDAY, "13:00", "M7")
 
+    def test_T32_open_page_with_upcoming_booking(self):
+        h = self.patient_with_booking("Patient H", "cavity", MONDAY, "09:00", "09:45")
+        offer = booking.get_offer(self.db, h, NOW)
+        self.assert_message(offer["message"], "M6", MONDAY, "09:00")
+        self.assertIsNone(offer["visit_type"])
+
     # Doctor page
 
     def test_T24_doctor_sets_case(self):
@@ -215,6 +221,11 @@ class BookingTests(unittest.TestCase):
         saved = [(c["visit_type"], c["earliest_return_date"])
                  for c in database.open_cases(self.db, b)]
         self.assertEqual(saved, [("tooth extraction", "2026-12-26")])
+
+    def test_T33_no_patient_chosen(self):
+        b = self.patient("Patient B")
+        self.assert_message(booking.set_case(self.db, None, "cavity", None, NOW), "M9")
+        self.assertEqual(database.open_cases(self.db, b), [])
 
 
 if __name__ == "__main__":

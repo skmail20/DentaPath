@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DentaPath: Doctor page</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f2f6f7; color: #17303a; font: 17px/1.5 "Segoe UI", Tahoma, Arial, sans-serif; }
+    main { max-width: 34rem; margin: 0 auto; padding: 1rem; }
+    section, .message { background: #fff; border: 1px solid #cfdde1; border-radius: 10px; padding: 1rem; margin: 1rem 0; }
+    [hidden] { display: none !important; }
+    /* Arabic on the right, English on the left */
+    .two { display: flex; flex-direction: row-reverse; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+    .two > :last-child { margin-right: auto; }
+    bdi { white-space: nowrap; }
+    h1 { font-size: 1.4rem; margin: .5rem 0; }
+    label, legend { font-weight: 600; width: 100%; padding: 0; }
+    select, input[type=date], button.main { width: 100%; min-height: 48px; margin: .3rem 0 1rem; padding: .5rem .7rem; font: inherit; border: 1px solid #6f8a93; border-radius: 8px; background: #fff; color: inherit; }
+    button.main { background: #0b6275; border-color: #0b6275; color: #fff; font-weight: 600; margin: .5rem 0 0; cursor: pointer; }
+    button.main:disabled { background: #70848a; border-color: #70848a; cursor: default; }
+    :focus-visible { outline: 3px solid #e08a00; outline-offset: 2px; }
+    .message { border-left: 6px solid #0b6275; border-right: 6px solid #0b6275; }
+    .message p { margin: 0; }
+    .message p + p { margin-top: .4rem; }
+    footer { font-size: .9rem; }
+    a { color: #0b6275; }
+  </style>
+</head>
+<body>
+<main>
+  <h1 class="two"><span lang="ar" dir="rtl">صفحة الطبيب: تحديد حالة المريض</span><span>Doctor page: set a case</span></h1>
+
+  <section>
+    <form id="case-form" novalidate>
+      <label class="two" for="patient"><span lang="ar" dir="rtl">المريض</span><span>Patient</span></label>
+      <select id="patient"><option value="">—</option></select>
+
+      <label class="two" for="case"><span lang="ar" dir="rtl">الحالة</span><span>Case</span></label>
+      <select id="case"><option value="">—</option></select>
+
+      <label class="two" for="earliest"><span lang="ar" dir="rtl">أقرب تاريخ للعودة (اختياري)</span><span>Earliest return date (optional)</span></label>
+      <input type="date" id="earliest">
+
+      <button class="main" id="save"><span lang="ar" dir="rtl">حفظ</span> · <span>Save</span></button>
+    </form>
+  </section>
+
+  <div id="message" class="message" role="status" hidden></div>
+
+  <footer class="two">
+    <span lang="ar" dir="rtl">نسخة تجريبية، والمرضى غير حقيقيين. <a href="/">صفحة المريض</a></span>
+    <span>Demo with invented patients. <a href="/">Patient page</a></span>
+  </footer>
+</main>
+<script src="/doctor.js"></script>
+</body>
+</html>
