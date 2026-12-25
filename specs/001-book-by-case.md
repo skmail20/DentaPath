@@ -25,7 +25,7 @@ See the [North Star](../docs/PRODUCT.md#north-star) in the product document. Thi
 - **R3:** If the patient has a case, the website offers only the visit for that case. They cannot choose a consultation instead.
 - **R4:** A patient can have only one case at a time.
 - **R5:** A case is for one visit. It ends when the visit time has passed, even if the patient did not come. After that, R2 applies until the doctor sets a new case. If the doctor sets the next case before the visit time has passed, the new case starts when the visit time ends. The patient can book it only after that.
-- **R6:** A patient can have only one upcoming booking at a time. After that visit time has passed, they can book again.
+- **R6:** A patient can have only one upcoming booking at a time. After that visit time has passed, they can book again. A patient with an upcoming booking who opens the booking page sees M6, and no visit is offered.
 
 ### Visit length
 
@@ -62,7 +62,7 @@ These numbers are estimates. See Open questions.
 
 ### Doctor page
 
-- **R20:** On the doctor page, the doctor chooses a patient and sets one case from R7 (not a consultation), with an optional earliest return date. A date in the past is refused. Today is allowed.
+- **R20:** On the doctor page, the doctor chooses a patient and sets one case from R7 (not a consultation), with an optional earliest return date. A date in the past is refused. Today is allowed. If the doctor saves without choosing a patient, nothing is saved and M9 is shown.
 - **R21:** If the patient already has a case and no upcoming booking, the new case replaces it. If the patient has an upcoming booking, the new case is the next case (see R5). If the doctor sets a next case twice, the second one replaces the first.
 
 ## Exact messages
